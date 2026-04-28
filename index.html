@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sweet Haven Dessert Shop</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">
+      <div class="brand-mark">SH</div>
+      <div>
+        <p class="eyebrow">Dessert Shop</p>
+        <h1>Sweet Haven</h1>
+      </div>
+    </div>
+    <nav class="site-nav">
+      <a href="#menu">Menu</a>
+      <a href="#builder">Builder</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#cart">Cart</a>
+      <a href="#order">Order</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-content">
+        <p class="eyebrow">Freshly styled in vanilla, layered with joy</p>
+        <h2>Build, browse, and order your favorite desserts.</h2>
+        <p>
+          A responsive mini dessert shop with filtering, a custom dessert builder, a live cart, and a simulated checkout flow.
+        </p>
+        <div class="hero-actions">
+          <a class="primary-btn" href="#menu">Explore Menu</a>
+          <a class="secondary-btn" href="#builder">Create Dessert</a>
+        </div>
+      </div>
+      <div class="hero-card">
+        <div class="hero-treat hero-cake"></div>
+        <div class="hero-treat hero-cupcake"></div>
+        <div class="hero-treat hero-brownie"></div>
+      </div>
+    </section>
+
+    <section id="menu" class="section-block">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Menu</p>
+          <h2>Interactive Dessert Menu</h2>
+        </div>
+        <div class="filters">
+          <label class="search-pill">
+            <span>Search</span>
+            <input type="search" id="menuSearch" placeholder="Search desserts" />
+          </label>
+          <div class="category-toggle" role="radiogroup" aria-label="Dessert category filter">
+            <label class="toggle-pill active">
+              <input type="radio" name="categoryFilter" value="all" checked />
+              <span>All</span>
+            </label>
+            <label class="toggle-pill">
+              <input type="radio" name="categoryFilter" value="veg" />
+              <span>Veg</span>
+            </label>
+            <label class="toggle-pill">
+              <input type="radio" name="categoryFilter" value="eggless" />
+              <span>Eggless</span>
+            </label>
+          </div>
+          <label class="range-group">
+            <span>Max Price: <strong id="priceValue">500</strong></span>
+            <input type="range" id="priceRange" min="50" max="500" step="10" value="500" />
+          </label>
+          <label class="sort-pill">
+            <span>Sort By</span>
+            <select id="menuSort">
+              <option value="featured">Featured</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="name">Name</option>
+            </select>
+          </label>
+          <button type="button" id="resetFilters" class="ghost-btn">Reset Filters</button>
+        </div>
+      </div>
+      <div id="menuGrid" class="menu-grid"></div>
+    </section>
+
+    <section id="builder" class="section-block split-layout">
+      <div>
+        <p class="eyebrow">Customizer</p>
+        <h2>Build Your Dessert</h2>
+        <p class="section-copy">Pick a base, toppings, and sauce. The price updates instantly before you add it to the cart.</p>
+      </div>
+      <div class="builder-card">
+        <div class="form-grid">
+          <label>
+            Base
+            <select id="baseSelect"></select>
+          </label>
+          <fieldset>
+            <legend>Toppings</legend>
+            <div id="toppingsOptions" class="option-grid"></div>
+          </fieldset>
+          <label>
+            Sauce
+            <select id="sauceSelect"></select>
+          </label>
+        </div>
+        <div class="builder-summary">
+          <div>
+            <p class="summary-label">Preview</p>
+            <h3 id="builderName">Custom Dessert</h3>
+            <p id="builderDetails" class="summary-copy">Choose your ingredients to see the summary.</p>
+          </div>
+          <div class="price-badge">₹<span id="builderPrice">0</span></div>
+        </div>
+        <button id="addCustomDessert" class="primary-btn full-width">Add Custom Dessert</button>
+      </div>
+    </section>
+
+    <section id="gallery" class="section-block">
+      <div class="section-heading compact">
+        <div>
+          <p class="eyebrow">Gallery</p>
+          <h2>Dessert Gallery</h2>
+        </div>
+        <p class="section-copy">Curated dessert photography keeps the gallery ready for a real storefront feel.</p>
+      </div>
+      <div id="galleryGrid" class="gallery-grid"></div>
+    </section>
+
+    <section id="cart" class="section-block split-layout cart-layout">
+      <div>
+        <p class="eyebrow">Cart</p>
+        <h2>Your Sweet Cart</h2>
+        <p class="section-copy">Adjust quantities, remove items, and watch the total update immediately.</p>
+      </div>
+      <div class="cart-card">
+        <div id="cartItems" class="cart-items"></div>
+        <div class="cart-summary">
+            <div><span>Subtotal</span><strong id="cartSubtotal">₹0.00</strong></div>
+            <div><span>Service Fee</span><strong id="cartFee">₹0.00</strong></div>
+            <div><span>Tax</span><strong id="cartTax">₹0.00</strong></div>
+            <div class="cart-grand-total"><span>Total</span><strong id="cartTotal">₹0.00</strong></div>
+        </div>
+        <div class="cart-footer">
+          <button id="clearCart" class="ghost-btn">Clear Cart</button>
+            <p class="cart-note">Free pickup on orders above ₹250.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="order" class="section-block order-block">
+      <div class="order-copy">
+        <p class="eyebrow">Checkout</p>
+        <h2>Complete Your Order</h2>
+        <p class="section-copy">Apply a coupon, review the final amount, and enter your delivery details to place the order.</p>
+      </div>
+      <div class="checkout-panel">
+        <div class="checkout-summary">
+          <h3>Order Summary</h3>
+          <div class="summary-lines">
+            <div><span>Subtotal</span><strong id="orderSubtotal">₹0.00</strong></div>
+            <div><span>Discount</span><strong id="orderDiscount">-₹0.00</strong></div>
+            <div><span>Service Fee</span><strong id="orderFee">₹0.00</strong></div>
+            <div><span>Tax</span><strong id="orderTax">₹0.00</strong></div>
+            <div class="summary-total"><span>Total</span><strong id="orderTotal">₹0.00</strong></div>
+          </div>
+          <div class="coupon-row">
+            <input type="text" id="couponCode" placeholder="Enter coupon code" />
+            <button type="button" id="applyCoupon" class="ghost-btn">Apply</button>
+          </div>
+          <p id="couponStatus" class="coupon-status"></p>
+        </div>
+        <form id="deliveryForm" class="checkout-form">
+          <label>
+            Full Name
+            <input type="text" id="deliveryName" required placeholder="Your name" />
+          </label>
+          <label>
+            Phone Number
+            <input type="tel" id="deliveryPhone" required pattern="[0-9]{10}" placeholder="10-digit mobile number" />
+          </label>
+          <label>
+            Address
+            <textarea id="deliveryAddress" required rows="3" placeholder="House no., street, area"></textarea>
+          </label>
+          <div class="form-row">
+            <label>
+              City
+              <input type="text" id="deliveryCity" required placeholder="City" />
+            </label>
+            <label>
+              Pincode
+              <input type="text" id="deliveryPincode" required pattern="[0-9]{6}" placeholder="6-digit pincode" />
+            </label>
+          </div>
+          <label>
+            Delivery Note
+            <textarea id="deliveryNote" rows="2" placeholder="Any special instructions"></textarea>
+          </label>
+          <button type="submit" class="primary-btn full-width">Place Order</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <div id="orderModal" class="modal hidden" aria-hidden="true">
+    <div class="modal-backdrop" id="closeModal"></div>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <h3 id="modalTitle">Order Confirmed</h3>
+      <p id="modalMessage"></p>
+      <button id="modalCloseBtn" class="primary-btn full-width">Continue Shopping</button>
+    </div>
+  </div>
+
+  <template id="menuCardTemplate">
+    <article class="menu-card">
+      <div class="menu-image-wrap">
+        <img class="menu-image" alt="" />
+      </div>
+      <div class="menu-content">
+        <div class="menu-meta">
+          <h3 class="menu-name"></h3>
+          <span class="menu-tag"></span>
+        </div>
+        <div class="menu-facts">
+          <span class="menu-fact rating"></span>
+          <span class="menu-fact prep"></span>
+        </div>
+        <p class="menu-category"></p>
+        <div class="menu-footer">
+          <strong class="menu-price"></strong>
+          <button class="ghost-btn add-to-cart-btn">Add to Cart</button>
+        </div>
+      </div>
+    </article>
+  </template>
+
+  <template id="galleryCardTemplate">
+    <article class="gallery-card">
+      <div class="gallery-image-wrap">
+        <img class="gallery-image" alt="" />
+        <div class="gallery-overlay">
+          <h3 class="gallery-title"></h3>
+          <p class="gallery-copy"></p>
+        </div>
+      </div>
+    </article>
+  </template>
+
+  <script src="script.js"></script>
+</body>
+</html>
